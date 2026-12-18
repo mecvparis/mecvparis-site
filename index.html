@@ -985,10 +985,13 @@
         height: auto;
         padding: 138px 24px 48px;
         background-image:
-          linear-gradient(110deg,
-            rgba(12,31,54,.68) 0%,
-            rgba(23,52,93,.60) 52%,
-            rgba(12,31,54,.68) 100%),
+          linear-gradient(115deg,
+            rgba(8,24,44,.48) 0%,
+            rgba(23,52,93,.34) 48%,
+            rgba(8,24,44,.50) 100%),
+          radial-gradient(ellipse at 50% 42%,
+            rgba(67,100,139,.12) 0%,
+            rgba(8,24,44,.18) 100%),
           url("Christvie.png");
         background-position: center center;
         background-size: cover;
@@ -1021,9 +1024,13 @@
         display: inline-block;
         max-width: 100%;
         margin: 0 auto 34px;
-        padding: 13px 20px;
-        border: 1px solid rgba(216,184,106,.72);
+        padding: 9px 16px;
+        border: 0;
         border-radius: 999px;
+        background: linear-gradient(105deg,
+          rgba(255,255,255,.10),
+          rgba(216,184,106,.10),
+          rgba(255,255,255,.06));
         color: var(--gold-light);
         font-size: 10px;
         line-height: 1.8;
@@ -1086,7 +1093,28 @@
       }
 
       .hero-scroll svg { display: none; }
-      .hero-scroll::before { content: "DÉFILER"; }
+      .hero-scroll::before {
+        content: "DÉFILER";
+        animation: mobileScrollShimmer 2.8s ease-in-out infinite;
+      }
+
+      @keyframes mobileScrollShimmer {
+        0%, 100% {
+          color: rgba(255,255,255,.66);
+          text-shadow: 0 0 0 rgba(216,184,106,0);
+          opacity: .78;
+        }
+        50% {
+          color: var(--gold-light);
+          text-shadow: 0 0 7px rgba(216,184,106,.42),
+                       0 0 13px rgba(255,255,255,.18);
+          opacity: 1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .hero-scroll::before { animation: none; }
+      }
 
       .hero-holiday {
         margin-top: 12px;
