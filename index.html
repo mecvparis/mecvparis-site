@@ -1506,6 +1506,59 @@
       .activities-section .resource-card { min-height: 0; }
     }
 
+    /* CORRECTION MOBILE : centrage et suppression du débordement horizontal.
+       Les règles ci-dessous ne s'appliquent pas à la version ordinateur. */
+    @media (max-width: 780px) {
+      html, body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+      }
+
+      .container {
+        width: calc(100% - 36px);
+        max-width: 620px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .mission-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .belief-grid,
+      .resource-grid,
+      .schedule-grid,
+      .contact-grid,
+      .legal-grid,
+      .pillar-grid {
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .mission-item,
+      .belief-card,
+      .resource-card,
+      .schedule-card,
+      .contact-card,
+      .legal-card,
+      .pillar-card,
+      .support-panel,
+      .section-heading,
+      .welcome-text {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+
+      img, video, iframe, canvas {
+        max-width: 100%;
+      }
+    }
+
   </style>
 </head>
 
