@@ -1449,6 +1449,63 @@
       .leader-bio { font-size: 13px; }
     }
 
+
+
+    /* DOCTRINE / NOS CROYANCES */
+    .belief-section { background: var(--ivory); }
+    .belief-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .belief-card {
+      padding: 30px;
+      background: var(--cream);
+      border: 1px solid rgba(184,148,82,.22);
+    }
+    .belief-card:last-child { grid-column: 1 / -1; }
+    .belief-card .belief-number {
+      color: var(--gold);
+      font: 700 11px var(--sans);
+      letter-spacing: .15em;
+    }
+    .belief-card h3 {
+      margin: 15px 0 12px;
+      font-size: 23px;
+      color: var(--navy);
+    }
+    .belief-card p {
+      color: var(--muted);
+      font: 14px/1.85 var(--sans);
+    }
+    .belief-card .belief-refs {
+      margin-top: 15px;
+      color: var(--navy);
+      font: 700 11px/1.7 var(--sans);
+      letter-spacing: .035em;
+    }
+    .activities-section { background: var(--cream); }
+    .activities-section .resource-card { min-height: 150px; }
+
+    .mission-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .mission-item:nth-child(4), .mission-item:nth-child(5) { border-top: 1px solid rgba(216,184,106,.28); }
+    @media (min-width: 781px) {
+      .mission-item:nth-child(4) { grid-column: 1 / 2; }
+      .mission-item:nth-child(5) { grid-column: 2 / 4; }
+    }
+    @media (max-width: 980px) and (min-width: 781px) {
+      .mission-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .mission-item:nth-child(5) { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 780px) {
+      .belief-grid { grid-template-columns: 1fr; gap: 14px; }
+      .belief-card:last-child { grid-column: auto; }
+      .belief-card { padding: 25px 22px; }
+      .belief-card h3 { font-size: 21px; }
+      .activities-section .resource-card { min-height: 0; }
+    }
+
   </style>
 </head>
 
@@ -1540,9 +1597,11 @@
     <ul class="main-nav" id="mainNav">
       <li><a href="#accueil">Accueil</a></li>
       <li><a href="#apropos">À propos</a></li>
+      <li><a href="#croyances">Nos croyances</a></li>
       <li><a href="#vision">Notre vision</a></li>
       <li><a href="#mission">Notre mission</a></li>
       <li><a href="#direction">Notre direction</a></li>
+      <li><a href="#activites">Nos activités</a></li>
       <li><a href="#enseignements">Enseignements</a></li>
       <li><a href="#contact" class="nav-cta">Nous contacter</a></li>
     </ul>
@@ -1651,7 +1710,61 @@
 
     <!-- NOTRE VISION -->
 
-    <section class="content-section pillars-section" id="vision">
+        <!-- NOS CROYANCES -->
+    <section class="content-section belief-section" id="croyances">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Nos croyances</span>
+          <div class="heading-line"></div>
+          <h2>Les fondements de notre foi</h2>
+          <p>Nous confessons les vérités bibliques qui fondent notre foi, notre enseignement et notre manière de vivre en Église.</p>
+        </div>
+
+        <div class="belief-grid">
+          <article class="belief-card reveal">
+            <span class="belief-number">01 — LA PAROLE DE DIEU</span>
+            <h3>Infaillible, source et norme de notre foi et de notre pratique</h3>
+            <p>Nous croyons que les Écritures sont inspirées de Dieu. Elles constituent le fondement de notre foi, la référence suprême de notre enseignement et la norme qui guide notre conduite. La Parole de Dieu est vérité et demeure notre autorité.</p>
+            <p class="belief-refs">2 Timothée 3.16 · Psaume 19.7 · Psaume 119.89 · Jean 17.17</p>
+          </article>
+
+          <article class="belief-card reveal">
+            <span class="belief-number">02 — DIEU</span>
+            <h3>Un seul Être en trois Personnes : le Père, le Fils et le Saint-Esprit</h3>
+            <p>Nous croyons en un seul Dieu, infini, éternel et tout-puissant, parfait en sainteté, en vérité et en amour. Le Père est le Créateur. Jésus-Christ, le Fils, est pleinement Dieu et pleinement homme, notre unique Sauveur, mort et ressuscité. Le Saint-Esprit convainc de péché, fait naître de nouveau et œuvre dans la vie des croyants.</p>
+            <p class="belief-refs">Deutéronome 6.4 · Ésaïe 44.6-8 · Matthieu 28.19 · Genèse 1.1 · Luc 1.35 · Romains 4.25 · Actes 1.9-11 · Jean 20.28 · Colossiens 2.9 · Jean 16.8-10 · Jean 3.5 · 1 Corinthiens 12.13</p>
+          </article>
+
+          <article class="belief-card reveal">
+            <span class="belief-number">03 — L’HOMME ET LE SALUT</span>
+            <h3>Créé par Dieu et sauvé par grâce en Jésus-Christ</h3>
+            <p>Nous croyons que l’être humain a été créé à l’image de Dieu, mais que le péché l’a séparé de son Créateur. Le salut est un don de la grâce de Dieu, reçu par la foi en Jésus-Christ. Par sa mort et sa résurrection, Christ offre le pardon et la vie nouvelle à celui qui se repent et croit en lui.</p>
+            <p class="belief-refs">Genèse 1.26-27 · Romains 3.23-24 · Jean 3.16 · Éphésiens 2.8-9 · Romains 10.9-10</p>
+          </article>
+
+          <article class="belief-card reveal">
+            <span class="belief-number">04 — L’ÉGLISE</span>
+            <h3>Le peuple de Dieu, corps de Christ et communauté des croyants</h3>
+            <p>Nous croyons que l’Église est composée de ceux qui appartiennent à Jésus-Christ. Il en est la tête. Appelés à vivre dans l’unité, la communion et la sainteté, les croyants se rassemblent pour adorer Dieu, persévérer dans l’enseignement des apôtres, s’encourager mutuellement et annoncer l’Évangile.</p>
+            <p class="belief-refs">Matthieu 16.18 · Actes 2.42 · 1 Corinthiens 12.12-27 · Éphésiens 1.22-23 · Colossiens 1.18</p>
+          </article>
+
+          <article class="belief-card reveal">
+            <span class="belief-number">05 — L’ESPÉRANCE FUTURE</span>
+            <h3>Le retour de Jésus-Christ et l’accomplissement du dessein de Dieu</h3>
+            <p>Nous croyons au retour glorieux de Jésus-Christ, à la résurrection des morts, au jugement dernier et à l’accomplissement définitif du dessein de Dieu. Nous attendons avec espérance le retour du Seigneur et l’établissement définitif de son règne.</p>
+            <p><strong>Le retour de Jésus-Christ.</strong> Jésus-Christ reviendra dans la gloire, conformément à sa promesse.</p>
+            <p><strong>La résurrection des morts.</strong> Nous croyons à la résurrection des morts, aussi bien des justes que des injustes.</p>
+            <p><strong>Le jugement dernier.</strong> Dieu jugera le monde avec justice et chacun rendra compte devant lui.</p>
+            <p><strong>L’accomplissement du règne de Dieu.</strong> Nous attendons les nouveaux cieux et la nouvelle terre, où la justice habitera, selon la promesse de Dieu.</p>
+            <p class="belief-refs">Jean 14.3 · Actes 1.11 · Jean 5.28-29 · 1 Thessaloniciens 4.16 · Actes 17.31 · Apocalypse 20.11-15 · 2 Pierre 3.13 · Apocalypse 21.1-4</p>
+            <p><strong>Notre espérance repose sur le retour de Jésus-Christ et sur l’accomplissement de toutes les promesses de Dieu. Nous vivons dans l’attente de son retour, avec foi, fidélité et persévérance.</strong></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+<section class="content-section pillars-section" id="vision">
 
       <div class="container">
 
@@ -1723,30 +1836,33 @@
         <div class="mission-grid">
 
           <article class="mission-item reveal">
-            <span class="number">01 / ENSEIGNER</span>
-            <h3>Approfondir la Parole</h3>
-            <p>
-              Mettre à disposition des enseignements et des ressources
-              pour mieux comprendre la Bible et grandir dans la foi.
-            </p>
+            <span class="number">01 / ÉVANGÉLISER · MATTHIEU 28.19-20</span>
+            <h3>Faire des disciples</h3>
+            <p>Proclamer l’Évangile, conduire les hommes à Christ et faire des disciples dans toutes les nations.</p>
           </article>
 
           <article class="mission-item reveal">
-            <span class="number">02 / ÉDIFIER</span>
-            <h3>Fortifier les croyants</h3>
-            <p>
-              Partager des prédications, exhortations et méditations
-              qui encouragent une marche chrétienne fondée sur la Parole.
-            </p>
+            <span class="number">02 / ENSEIGNER · PROVERBES 4.11</span>
+            <h3>Transmettre la Parole</h3>
+            <p>Enseigner la Parole de Dieu, transmettre la sagesse divine et conduire les croyants dans une vie conforme aux voies du Seigneur.</p>
           </article>
 
           <article class="mission-item reveal">
-            <span class="number">03 / ÉVANGÉLISER</span>
-            <h3>Faire connaître Christ</h3>
-            <p>
-              Proclamer l’Évangile de Jésus-Christ et permettre
-              à chacun de découvrir le message de la foi chrétienne.
-            </p>
+            <span class="number">03 / COMMUNIER · ACTES 2.42</span>
+            <h3>Vivre la communion fraternelle</h3>
+            <p>Encourager la communion fraternelle, l’unité entre les croyants, le partage et la persévérance dans la vie de l’Église.</p>
+          </article>
+
+          <article class="mission-item reveal">
+            <span class="number">04 / PARTAGER · 1 TIMOTHÉE 6.18</span>
+            <h3>Manifester l’amour de Christ</h3>
+            <p>Encourager la générosité, l’entraide et les bonnes œuvres, afin de manifester concrètement l’amour de Christ envers notre prochain.</p>
+          </article>
+
+          <article class="mission-item reveal">
+            <span class="number">05 / PRIER · COLOSSIENS 4.2</span>
+            <h3>Persévérer dans la prière</h3>
+            <p>Persévérer dans la prière, dans la vigilance et la reconnaissance envers Dieu.</p>
           </article>
 
         </div>
@@ -1853,6 +1969,30 @@
           </a>
         </div>
 
+      </div>
+    </section>
+
+    <!-- NOS ACTIVITÉS -->
+    <section class="content-section activities-section" id="activites">
+      <div class="container">
+        <div class="section-heading reveal">
+          <span class="eyebrow">Vie communautaire</span>
+          <div class="heading-line"></div>
+          <h2>Nos activités</h2>
+          <p>Des temps de rencontre, de prière et d’édification pour grandir ensemble dans la foi et la communion fraternelle.</p>
+        </div>
+
+        <div class="resource-grid">
+          <article class="resource-card reveal"><div class="resource-icon" aria-hidden="true">✦</div><div><h3>Rencontre des jeunes</h3><p>Des temps d’échange, d’encouragement et d’édification pour accompagner les jeunes dans leur marche avec Christ.</p></div></article>
+          <article class="resource-card reveal"><div class="resource-icon" aria-hidden="true">♡</div><div><h3>Rencontre des mamans</h3><p>Un cadre de communion, de partage et d’encouragement autour de la foi et de la vie quotidienne.</p></div></article>
+          <article class="resource-card reveal"><div class="resource-icon" aria-hidden="true">⌂</div><div><h3>Rencontre des couples</h3><p>Des moments consacrés à l’édification des couples et à l’encouragement de la vie familiale selon la Parole de Dieu.</p></div></article>
+          <article class="resource-card reveal"><div class="resource-icon" aria-hidden="true">♡</div><div><h3>Rencontre des célibataires</h3><p>Des temps de partage et d’enseignement pour avancer avec foi dans chaque saison de la vie.</p></div></article>
+          <article class="resource-card reveal"><div class="resource-icon" aria-hidden="true">✧</div><div><h3>Veillées de prière</h3><p>Des rassemblements dédiés à la prière, à l’intercession et à la recherche de la présence de Dieu.</p></div></article>
+          <article class="resource-card reveal"><div class="resource-icon" aria-hidden="true">▤</div><div><h3>Séminaires</h3><p>Des temps d’approfondissement biblique et d’enseignement autour de thèmes essentiels à la vie chrétienne.</p></div></article>
+          <article class="resource-card reveal"><div class="resource-icon" aria-hidden="true">◈</div><div><h3>Conférences</h3><p>Des rencontres autour de sujets bibliques et pratiques pour nourrir la réflexion et fortifier la foi.</p></div></article>
+          <article class="resource-card reveal"><div class="resource-icon" aria-hidden="true">⌁</div><div><h3>Retraites spirituelles</h3><p>Des temps mis à part pour se consacrer à Dieu, prier et approfondir sa relation avec lui.</p></div></article>
+        </div>
+        <p class="meeting-note" style="margin:28px auto 0;">Les activités sont présentées comme les axes de vie communautaire de la MECV. Les dates, lieux et modalités des rencontres organisées à Paris seront communiqués au fur et à mesure.</p>
       </div>
     </section>
 
