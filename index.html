@@ -255,6 +255,11 @@
       letter-spacing: .24em;
     }
 
+    .hero-mobile-welcome,
+    .mobile-foundation {
+      display: none;
+    }
+
     .hero-description {
       max-width: 720px;
       margin: 25px auto 34px;
@@ -959,9 +964,9 @@
         padding: 112px 24px 64px;
         background-image:
           linear-gradient(110deg,
-            rgba(12,31,54,.985) 0%,
-            rgba(23,52,93,.97) 52%,
-            rgba(12,31,54,.985) 100%),
+            rgba(12,31,54,.68) 0%,
+            rgba(23,52,93,.60) 52%,
+            rgba(12,31,54,.68) 100%),
           url("Christvie.png");
         background-position: center center;
         background-size: cover;
@@ -997,18 +1002,31 @@
 
       .hero h1 { font-size: clamp(43px, 12vw, 66px); }
 
-      .hero-description {
-        max-width: 440px;
-        font-size: 13px;
-        line-height: 1.75;
+      .hero-description { display: none; }
+
+      .hero-mobile-welcome {
+        display: block;
+        margin: 22px 0 27px;
+        color: rgba(255,255,255,.96);
+        font: italic 21px/1.4 var(--serif);
       }
 
-      .button-row { gap: 10px; }
+      .button-row {
+        gap: 10px;
+        flex-wrap: nowrap;
+      }
 
       .btn {
-        width: 100%;
-        max-width: 300px;
+        width: auto;
+        max-width: none;
         min-height: 47px;
+        padding: 13px 14px;
+        font-size: 10px;
+        letter-spacing: .045em;
+      }
+
+      .mobile-foundation {
+        display: block;
       }
 
       /* BIENVENUE : VERSION MOBILE */
@@ -1449,6 +1467,8 @@
 
         <p class="hero-tagline">GRÂCE · ONCTION · VÉRITÉ</p>
 
+        <p class="hero-mobile-welcome">Bienvenue chez vous.</p>
+
         <p class="hero-description">
           Fondée en 2026 à l’initiative du Pasteur Levi Ngodi, responsable des Églises MECV en France et responsable de MECV Rennes, le Centre de Réveil Colonne de la Vérité – Paris s’inscrit dans une vision de foi, de prédication de l’Évangile et d’édification du peuple de Dieu.
         </p>
@@ -1501,6 +1521,10 @@
           </h2>
 
           <div class="welcome-text">
+
+            <p class="mobile-foundation">
+              Fondée en 2026 à l’initiative du Pasteur Levi Ngodi, responsable des Églises MECV en France et responsable de MECV Rennes, le Centre de Réveil Colonne de la Vérité – Paris s’inscrit dans une vision de foi, de prédication de l’Évangile et d’édification du peuple de Dieu.
+            </p>
 
             <p>
               C’est avec joie que nous vous accueillons à la Mission
