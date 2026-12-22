@@ -1357,15 +1357,15 @@
       to { opacity: 1; transform: none; }
     }
 
-    /* NEIGE CLASSIQUE */
-    #mecv-snow-canvas {
+    /* ANIMATIONS SAISONNIÈRES MECV — effets fins et non intrusifs */
+    #mecv-season-canvas {
       position: fixed;
       inset: 0;
       z-index: 999;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      opacity: .78;
+      opacity: .52;
     }
 
     @media (max-width: 600px) {
@@ -1382,7 +1382,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #mecv-snow-canvas { display: none; }
+      #mecv-season-canvas { display: none; }
       .vision-popup-overlay.is-visible,
       .vision-popup {
         animation: none;
@@ -1679,7 +1679,7 @@
   </div>
 
   <!-- CALQUE DE NEIGE -->
-  <canvas id="mecv-snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="mecv-season-canvas" aria-hidden="true"></canvas>
 
 
   <header class="site-header" id="siteHeader">
@@ -2648,26 +2648,88 @@
       }
     });
 
-    // NEIGE CLASSIQUE : FLOCONS BLANCS DISCRETS
-    (function initMecvSnow() {
-      const canvas = document.getElementById("mecv-snow-canvas");
-      if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-      }
+    // ANIMATIONS SAISONNIÈRES AUTOMATIQUES MECV
+    // Les saisons suivent le calendrier de l'hémisphère nord.
+    // Les fêtes mobiles (Pâques, Vendredi saint, Pentecôte) sont calculées chaque année.
+    // Aucun symbole religieux imposant : uniquement de petites particules discrètes.
+    (function initMecvSeasonalEffects() {
+      const canvas = document.getElementById("mecv-season-canvas");
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      if (!canvas || reducedMotion.matches) return;
 
       const context = canvas.getContext("2d");
       if (!context) return;
 
       let width = 0;
       let height = 0;
-      let flakes = [];
+      let particles = [];
       let animationFrame = null;
-
-      const isMobile = window.matchMedia("(max-width: 600px)").matches;
-      const flakeCount = isMobile ? 34 : 62;
+      let currentEffect = "winter";
+      let lastDateKey = "";
+      const isMobile = window.matchMedia("(max-width: 600px)");
       const random = (min, max) => Math.random() * (max - min) + min;
 
-      function resizeSnowCanvas() {
+      // Calcul de la date de Pâques (calendrier grégorien occidental).
+      function getEasterDate(year) {
+        const a = year % 19;
+        const b = Math.floor(year / 100);
+        const c = year % 100;
+        const d = Math.floor(b / 4);
+        const e = b % 4;
+        const f = Math.floor((b + 8) / 25);
+        const g = Math.floor((b - f + 1) / 3);
+        const h = (19 * a + b - d - g + 15) % 30;
+        const i = Math.floor(c / 4);
+        const k = c % 4;
+        const l = (32 + 2 * e + 2 * i - h - k) % 7;
+        const m = Math.floor((a + 11 * h + 22 * l) / 451);
+        const month = Math.floor((h + l - 7 * m + 114) / 31);
+        const day = ((h + l - 7 * m + 114) % 31) + 1;
+        return new Date(year, month - 1, day);
+      }
+
+      function sameCalendarDay(a, b) {
+        return a.getFullYear() === b.getFullYear() &&
+          a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
+      }
+
+      function daysBetween(a, b) {
+        const first = new Date(a.getFullYear(), a.getMonth(), a.getDate());
+        const second = new Date(b.getFullYear(), b.getMonth(), b.getDate());
+        return Math.round((second - first) / 86400000);
+      }
+
+      function getActiveEffect(date) {
+        const year = date.getFullYear();
+        const easter = getEasterDate(year);
+        const goodFriday = new Date(year, easter.getMonth(), easter.getDate() - 2);
+        const pentecost = new Date(year, easter.getMonth(), easter.getDate() + 49);
+
+        // Fenêtres courtes autour des fêtes : l'effet spécial remplace la saison.
+        if (sameCalendarDay(date, goodFriday)) return "good-friday";
+        if (daysBetween(date, easter) >= -2 && daysBetween(date, easter) <= 1) return "easter";
+        if (daysBetween(date, pentecost) >= -1 && daysBetween(date, pentecost) <= 1) return "pentecost";
+        if (date.getMonth() === 11 && date.getDate() >= 20 && date.getDate() <= 26) return "christmas";
+
+        const month = date.getMonth();
+        if (month === 11 || month <= 1) return "winter";
+        if (month >= 2 && month <= 4) return "spring";
+        if (month >= 5 && month <= 7) return "summer";
+        return "autumn";
+      }
+
+      const effectSettings = {
+        winter: { count: 48, color: [255, 255, 255], minSize: 1.0, maxSize: 2.5, speed: .75, drift: .25, kind: "snow" },
+        spring: { count: 18, color: [220, 178, 190], minSize: 1.1, maxSize: 2.0, speed: .42, drift: .24, kind: "petal" },
+        summer: { count: 22, color: [218, 190, 132], minSize: .7, maxSize: 1.5, speed: .20, drift: .12, kind: "glow" },
+        autumn: { count: 17, color: [190, 139, 86], minSize: 1.0, maxSize: 2.0, speed: .48, drift: .22, kind: "leaf" },
+        easter: { count: 17, color: [226, 205, 157], minSize: .8, maxSize: 1.6, speed: .20, drift: .10, kind: "glow" },
+        pentecost: { count: 16, color: [222, 181, 112], minSize: .8, maxSize: 1.6, speed: .18, drift: .10, kind: "glow" },
+        christmas: { count: 20, color: [245, 224, 174], minSize: .8, maxSize: 1.7, speed: .16, drift: .10, kind: "twinkle" },
+        "good-friday": { count: 0, color: [255, 255, 255], minSize: 0, maxSize: 0, speed: 0, drift: 0, kind: "none" }
+      };
+
+      function resizeCanvas() {
         const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
         width = window.innerWidth;
         height = window.innerHeight;
@@ -2676,61 +2738,126 @@
         canvas.style.width = width + "px";
         canvas.style.height = height + "px";
         context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+      }
 
-        flakes = Array.from({ length: flakeCount }, () => ({
+      function createParticles() {
+        const settings = effectSettings[currentEffect];
+        const count = isMobile.matches ? Math.round(settings.count * .55) : settings.count;
+        particles = Array.from({ length: count }, () => ({
           x: random(0, width),
           y: random(0, height),
-          radius: random(1, 3),
-          speed: random(.45, 1.35),
-          drift: random(-.35, .35),
-          opacity: random(.35, .8),
-          phase: random(0, Math.PI * 2)
+          size: random(settings.minSize, settings.maxSize),
+          speed: random(settings.speed * .55, settings.speed * 1.35),
+          drift: random(-settings.drift, settings.drift),
+          phase: random(0, Math.PI * 2),
+          opacity: random(.16, .43),
+          rotation: random(0, Math.PI * 2)
         }));
       }
 
-      function drawSnow() {
-        context.clearRect(0, 0, width, height);
-
-        for (const flake of flakes) {
-          flake.phase += .012;
-          flake.y += flake.speed;
-          flake.x += flake.drift + Math.sin(flake.phase) * .22;
-
-          if (flake.y > height + 5) {
-            flake.y = -5;
-            flake.x = random(0, width);
-          }
-          if (flake.x > width + 5) flake.x = -5;
-          if (flake.x < -5) flake.x = width + 5;
-
-          context.beginPath();
-          context.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-          context.fillStyle = "rgba(255,255,255," + flake.opacity + ")";
-          context.fill();
+      function refreshEffect(force = false) {
+        const now = new Date();
+        const dateKey = now.getFullYear() + "-" + now.getMonth() + "-" + now.getDate();
+        if (!force && dateKey === lastDateKey) return;
+        lastDateKey = dateKey;
+        const nextEffect = getActiveEffect(now);
+        if (nextEffect !== currentEffect || force) {
+          currentEffect = nextEffect;
+          createParticles();
         }
-
-        animationFrame = window.requestAnimationFrame(drawSnow);
+        canvas.dataset.effect = currentEffect;
+        canvas.setAttribute("aria-label", "Effet saisonnier discret : " + currentEffect);
       }
 
-      resizeSnowCanvas();
-      drawSnow();
+      function drawParticle(particle, settings) {
+        const [r, g, b] = settings.color;
+        const alpha = particle.opacity;
+        context.fillStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        context.strokeStyle = `rgba(${r}, ${g}, ${b}, ${alpha})`;
+
+        if (settings.kind === "petal" || settings.kind === "leaf") {
+          context.save();
+          context.translate(particle.x, particle.y);
+          context.rotate(particle.rotation);
+          context.beginPath();
+          context.ellipse(0, 0, particle.size * 1.5, particle.size * .7, 0, 0, Math.PI * 2);
+          context.fill();
+          context.restore();
+        } else if (settings.kind === "twinkle") {
+          const shimmer = .55 + Math.sin(particle.phase) * .35;
+          context.globalAlpha = shimmer;
+          context.beginPath();
+          context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          context.fill();
+          context.globalAlpha = 1;
+        } else {
+          context.beginPath();
+          context.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
+          context.fill();
+        }
+      }
+
+      function draw() {
+        context.clearRect(0, 0, width, height);
+        const settings = effectSettings[currentEffect];
+
+        for (const particle of particles) {
+          particle.phase += .012;
+          particle.y += particle.speed;
+          particle.x += particle.drift + Math.sin(particle.phase) * .12;
+          if (settings.kind === "petal" || settings.kind === "leaf") particle.rotation += .004;
+
+          if (particle.y > height + 6) {
+            particle.y = -6;
+            particle.x = random(0, width);
+          }
+          if (particle.x > width + 6) particle.x = -6;
+          if (particle.x < -6) particle.x = width + 6;
+          drawParticle(particle, settings);
+        }
+
+        animationFrame = window.requestAnimationFrame(draw);
+      }
+
+      function startAnimation() {
+        if (reducedMotion.matches || document.hidden || animationFrame) return;
+        animationFrame = window.requestAnimationFrame(draw);
+      }
+
+      function stopAnimation() {
+        if (animationFrame) window.cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+      }
+
+      resizeCanvas();
+      refreshEffect(true);
+      startAnimation();
 
       window.addEventListener("resize", () => {
-        if (animationFrame) window.cancelAnimationFrame(animationFrame);
-        resizeSnowCanvas();
-        drawSnow();
+        resizeCanvas();
+        createParticles();
       }, { passive: true });
 
+      // Vérification périodique : le changement de date se fait sans recharger le site.
+      window.setInterval(() => {
+        refreshEffect();
+      }, 60 * 1000);
+
       document.addEventListener("visibilitychange", () => {
-        if (document.hidden) {
-          if (animationFrame) window.cancelAnimationFrame(animationFrame);
-          animationFrame = null;
-        } else if (!animationFrame) {
-          drawSnow();
+        if (document.hidden) stopAnimation();
+        else {
+          refreshEffect();
+          startAnimation();
         }
       });
-    })();
 
+      if (typeof reducedMotion.addEventListener === "function") {
+        reducedMotion.addEventListener("change", event => {
+          if (event.matches) stopAnimation();
+          else startAnimation();
+        });
+      }
+    })();
   </script>
 
 </body>
