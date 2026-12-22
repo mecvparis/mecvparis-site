@@ -543,6 +543,29 @@
       font: 13px/1.8 var(--sans);
     }
 
+    /* Liens vers les implantations MECV */
+    .implantation-link {
+      color: inherit;
+      text-decoration-line: underline;
+      text-decoration-style: dotted;
+      text-decoration-color: var(--gold);
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+      transition: color .2s ease, text-decoration-color .2s ease;
+    }
+
+    .implantation-link:hover,
+    .implantation-link:focus-visible {
+      color: var(--gold);
+      text-decoration-color: currentColor;
+    }
+
+    .implantation-link:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
     /* ONLINE MEETINGS */
 
     .meetings-section { background: var(--ivory); }
@@ -2007,15 +2030,23 @@
         <div class="resource-grid">
           <article class="resource-card reveal">
             <div class="resource-icon" aria-hidden="true">🇫🇷</div>
-            <div><h3>France</h3><p>Paris · Rennes · Toulouse</p></div>
+            <div><h3>France</h3><p>
+              <a class="implantation-link" href="https://www.tiktok.com/@mecvparis" target="_blank" rel="noopener noreferrer">MECV Paris</a>
+              · <a class="implantation-link" href="https://www.tiktok.com/@mecv.rennes" target="_blank" rel="noopener noreferrer">MECV Rennes</a>
+              · <a class="implantation-link" href="https://www.tiktok.com/@mecv.toulouse" target="_blank" rel="noopener noreferrer">MECV Toulouse</a>
+            </p></div>
           </article>
           <article class="resource-card reveal">
             <div class="resource-icon" aria-hidden="true">🇧🇪</div>
-            <div><h3>Belgique</h3><p>Anvers</p></div>
+            <div><h3>Belgique</h3><p>
+              <a class="implantation-link" href="https://www.tiktok.com/@mevccolon" target="_blank" rel="noopener noreferrer">MECV Anvers</a>
+            </p></div>
           </article>
           <article class="resource-card reveal">
             <div class="resource-icon" aria-hidden="true">🇳🇱</div>
-            <div><h3>Pays-Bas</h3><p>Schiedam</p></div>
+            <div><h3>Pays-Bas</h3><p>
+              <a class="implantation-link" href="https://www.tiktok.com/@cdlvchurch" target="_blank" rel="noopener noreferrer">MECV Schiedam</a>
+            </p></div>
           </article>
         </div>
 
